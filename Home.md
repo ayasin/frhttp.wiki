@@ -8,5 +8,5 @@ FRHTTP is an HTTP framework that facilitates writing functional reactive code.  
 
 1. [Creating a server](Creating-A-Server)
 1. [Routing requests](Routing)
-1. [When block details](When-Block)
+1. [When block details](When)
 1. [Rendering results](Render)
