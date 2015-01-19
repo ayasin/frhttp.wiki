@@ -13,7 +13,7 @@ To create a route, we might do something like the following:
 server.GET('/api/clients')
 ```
 
-This creates a route for any GET requests to '/api/client'.  The route isn't particularly useful right now because we haven't configured it.  Before we go into configuring however lets take a look at the route construction rules.
+This creates (or retrieves if one was already created) a route for any GET requests to '/api/client'.  You can request a route multiple times to add further configuration if desired.  This route isn't particularly useful right now because we haven't configured it.  Before we go into configuring however lets take a look at the route construction rules.
 
 ### Route Construction Rules ###
 
@@ -47,3 +47,21 @@ Notice the `onValue` after the `GET`.  This is because `GET` (and in fact all ro
 Inside the configuration function, the route object exposes 3 main methods: `inject`, `when` and `render`.
 
 #### inject ####
+
+The `inject` method enables the "injection" of values into a route.  This allows you to add things to a route like database connections, global config objects, etc.  Inject takes an object, breaks it into parts and makes it available to functions when they are run (see [the section on the when block for details](When).  An example of injecting a value might be:
+
+```js
+route.inject({maxAttempts: 10});
+```
+
+There are 2 caveats to injecting values into a route.  First, any value injected is a constant (you can not replace the injected value inside the route).  Second, due to the internal workings of FRHTTP, if you use Bacon.js, you can not directly inject a Bacon observable.  As a workaround you can wrap the observable in a function and inject the function.
+
+`inject` is chainable and returns a route object.
+
+#### when ####
+
+The `when` method takes a when definition object [described in detail here](When).
+
+#### render ####
+
+The `render` method takes a render definition object [described in detail here](Render).
