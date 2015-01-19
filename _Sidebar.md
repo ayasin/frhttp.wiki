@@ -1,4 +1,5 @@
 - [Home](Home)
+- [Why FRHTTP](Why-Use-FRHTTP)
 - [Create Server](Creating-A-Server)
 - [Routing](Routing)
 - [The when Block](When)
