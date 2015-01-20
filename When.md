@@ -11,6 +11,7 @@ The `when` definition object is the meat of any route.  The following examples i
     name : 'a name', /* not required */
     params : [], /* not required */
     produces : [], /* not required */
+    triggerOn : [], /* not required */
     takeMany: false /* not required */
 
     fn : function(produce, input) { produce.done()}, /* required */
@@ -72,6 +73,11 @@ function(value) {
 ```
 
 While exit can edit the name or value, the structure of the response object must either be null/undefined or the same as the structure of the input object.
+
+#### triggerOn ####
+*optional*
+
+triggerOn specifies which values to monitor.  If you omit triggerOn and specify [takeMany](#takemany), then, after the first time you're called, any change to any value in your params will cause your function to be executed again.  With triggerOn you can limit what causes your function to be activated.
 
 #### takeMany ####
 *optional*
