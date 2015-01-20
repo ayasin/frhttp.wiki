@@ -21,14 +21,16 @@ This specifies the parameters you require.  They will be passed to you as an obj
 #### fn ####
 *required*
 
-The function to execute when all the parameters are ready.
+The function to execute in the render phase.
 
 `fn` signature:
 ```js
 function fn(writer, input)
 ```
+This function will receive a writer (described below) and all the parameters requested as the input object. 
 
-`writer` object:
+## The `writer` object
+
 ```js
 {
   writeBody: function(body),
@@ -39,3 +41,33 @@ function fn(writer, input)
   done: function()
 }
 ```
+
+#### writeBody ####
+`function(body)`
+
+writeBody takes a string or an object.  If body is an object, writeBody calls a safe version of JSON.stringify (one that does not throw on circular references) and returns it as type application/json.  If the body is a string it is (by default) returned as 'text/plain' unless you override it with setHeader.  When calling writeBody, you **do not** need to call done.  You also **do not** need to set the content-length.  This will be set for you based on the body passed in.
+
+#### writePartial ####
+`function(chunk)`
+
+writesPartial takes either a string or a [Buffer](http://nodejs.org/api/buffer.html).  If you use writePartial, you are responsible for setting headers such as `Content-Length`.  You also **must** call done when you're finished.
+
+#### setHeader ####
+`function(name, value)`
+
+setHeader is used to set a header value such as `Content-Length` or `Type`.  You can also use it to set X headers.
+
+#### setCookie ####
+`function(name, value)`
+
+setCookie sets a cookie.
+
+#### setSatus ####
+`function(statusCode)`
+
+setStatus sets the status code.  By default this will be 200, if you want to return something other than 200, you should call this method.
+
+#### done ####
+`function()`
+
+done ends the connection.  If you use writeBody, you do not need to call this.  If you write a response using writePartial then you will need to call this method when you're finished.
