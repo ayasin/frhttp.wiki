@@ -32,22 +32,46 @@ The parameters your function requires.  These will be passed to you as an object
 #### produces ####
 *optional*
 
-The parameters your function produces.
+The parameters your function produces.  If you produce a value you have not declared here, a warning will be printed to the console and the value will be ignored.
 
 #### fn ####
 *optional*
 
-The function to execute when all the parameters are ready.
+`fn` is the workhorse of the `when` definition object.  The function will execute when all the parameters are ready (assuming enter didn't return an undefined/null).  The signature of the fn function is:
+
+```js
+function(producer, input) {
+}
+```
+
+`producer` is an object with 3 methods:
+- `produce(name, value)` - This method allows the function to create values for other when blocks or render to use.  `produce` may be called any number of times.
+- `error(code, description)` - This method allows the function to notify the system of an error.  Any when block that calls error immediately ends the execution of the route and an error is returned to the browser.  `code` is returned as the HTTP status code and `description` is returned as the body.
+- `done` - This method notifies the system that you will not produce any more values for this call (you may produce more values if you are called again).  **YOU MUST** call this in every fn function.  If your route hangs, the first thing you should look for is a when definition object fn that does not call done.
 
 #### enter ####
 *optional*
 
-A function that will be called with the parameter object prior to calling fn.  The value returned from the enter function is passed to fn.  To prevent fn from being called return undefined from the enter function (allowing enter to be used as a filter function).
+If present, this function will be called with the input object prior to calling fn.  The value returned from the enter function is passed to fn allowing `enter` to transform the value prior to fn being called.  To prevent fn from being called return undefined from the enter function (allowing enter to be used as a filter function).  The signature of this function should be:
+
+```js
+function(input) {
+}
+```
 
 #### exit ####
 *optional*
 
-A function called after each value produced by fn.  The value returned by exit will be published instead of the value produced by fn.
+If present, this function will be called after each value produced by fn.  The value returned by exit will be published instead of the value produced by fn.  The signature is:
+
+```js
+function(value) {
+    //value.name is the "name" from produce(name, value)
+    //value.value is the "value" from produce(name, value)
+}
+```
+
+While exit can edit the name or value, the structure of the response object must either be null/undefined or the same as the structure of the input object.
 
 #### takeMany ####
 *optional*
