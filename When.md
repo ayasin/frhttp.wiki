@@ -81,3 +81,16 @@ If set to true, fn can be called each time params are available, otherwise fn wi
 ## How when block execution works ##
 
 A when block is executed when all the values it has declared in it's params array are available.  Initially the system looks for when blocks that can execute based on the URL variables, request headers, and/or any injected parameters.  It runs these blocks immediately (in no particular order).  Each time a block produces a value the system checks to see if any other when blocks are able to run, and if so begins executing them.  Once all the blocks finish, and no further blocks can be executed, the [render block](Rendering) is executed.  This means that not all blocks may execute.  If values required by a block are not ever available, it will not be executed.  This behavior simulates an `if` statement.
+
+## Exception handling ##
+
+All calls to user functions are wrapped in a try/catch block.  Any uncaught exceptions are reported on the console with the function name (as registered in the when block) and the input that caused the exception.  The error produces something like this on the console:
+
+```
+ERROR: function (Crashes On Purpose) threw an exception (TypeError: Object #<Object> has no method 'crashNow') on input: {
+  "internal:__ready": 1,
+  "demo": "a value"
+}
+```
+
+Notice that the exact input is reported here so reproducing the error and fixing it is much easier than the typical callback style error.
