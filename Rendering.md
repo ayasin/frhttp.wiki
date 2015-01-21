@@ -35,6 +35,7 @@ This function will receive a writer (described below) and all the parameters req
 {
   writeBody: function(body),
   writePartial: function(chunk),
+  writeFile: function(type, name, downloadName),
   setHeader: function(name, value),
   setCookie: function(name, value),
   setStatus: function(statusCode),
@@ -51,6 +52,11 @@ writeBody takes a string or an object.  If body is an object, writeBody calls a 
 `function(chunk)`
 
 writesPartial takes either a string or a [Buffer](http://nodejs.org/api/buffer.html).  If you use writePartial, you are responsible for setting headers such as `Content-Length`.  You also **must** call done when you're finished.
+
+#### writeFile ####
+`function(type, name, downloadName)`
+
+writeFile writes a file to the client.  `type` is set in the header as type (such as 'application/json').  `name` is the local name of the file.  `downloadName` is the name of the file that should appear in the save-as box in the browser.  If you prefer to just send the file to the browser to display (such as a picture), then you may pass null for this value.  When calling writeFile, you **do not** need to call done.  You also **do not** need to set the content-length.  This will be set for you based on stating the file passed in.
 
 #### setHeader ####
 `function(name, value)`
