@@ -1,11 +1,12 @@
 ## Routing Requests ##
 
-Once you've [created a server](Creating-A-Server) object (via `createServer`), you can being adding routes.  The server object exposes 4 functions you can use to add routes.  These functions map to HTTP methods, they are:
+Once you've [created a server](Creating-A-Server) object (via `createServer`), you can being adding routes.  The server object exposes 5 functions you can use to add routes.  These functions map to HTTP methods, they are:
 
 * GET
 * POST
 * PUT
 * DELETE
+* OPTIONS
 
 To create a route, we might do something like the following:
 
