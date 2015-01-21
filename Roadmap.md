@@ -1,4 +1,4 @@
-# Future features #
+## Planned ##
 
 * consider how to best support HEAD (we may hang this off GET)
 * should we bother with TRACE?
