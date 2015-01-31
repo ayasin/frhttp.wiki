@@ -45,10 +45,14 @@ function(producer, input) {
 }
 ```
 
-`producer` is an object with 3 methods:
+`producer` is an object with 4 methods:
 - `produce(name, value)` - This method allows the function to create values for other when blocks or render to use.  `produce` may be called any number of times.
 - `error(code, description)` - This method allows the function to notify the system of an error.  Any when block that calls error immediately ends the execution of the route and an error is returned to the browser.  `code` is returned as the HTTP status code and `description` is returned as the body.
-- `done` - This method notifies the system that you will not produce any more values for this call (you may produce more values if you are called again).  **YOU MUST** call this in every fn function.  If your route hangs, the first thing you should look for is a when definition object fn that does not call done.
+- `done()` - This method notifies the system that you will not produce any more values for this call (you may produce more values if you are called again).  **YOU MUST** call this in every fn function (unless you use fromNodeCallback).  If your route hangs, the first thing you should look for is a when definition object fn that does not call done.
+- `fromNodeCallback(produce, cbIndex, func, thisBinding, funcArgsMinusCB...)` - This method wraps a node callback and produces values on your behalf.  You should *not* call done when using this method.  `produce` should be an array of values to produce (one for each parameter that the callback will receive except err).  `cbIndex` is the callback function index.  If func follows normal node semantics, you can set this to -1.  The following example demonstrates the usage:
+```js
+producer.fromNodeCallback(['fstat'], -1, fs.stat, null, './samples/from.callback.js');
+```
 
 #### enter ####
 *optional*
