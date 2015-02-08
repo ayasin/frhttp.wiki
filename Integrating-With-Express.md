@@ -25,10 +25,8 @@ var express = require('express');
 var app = express();
 var port = 3000;
 
-app.get('/', function(request, response, next) {
-    // here's all we need to integrate
-    frhttp.runRoute(request, response);
-});
+// here it is, just one line.
+app.get('/', frhttp.runRoute);
 
 
 /*
