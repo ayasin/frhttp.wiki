@@ -1,6 +1,15 @@
 ## The when function ##
 
-The route object has a `when` method which takes a single parameter (the `when` definition object).  The when method is chainable and returns a route object.
+The route object has a `when` method which takes either a single parameter (the `when` definition object), or a few parameters with which it generates the when definition object.  
+
+```js
+when(def);
+when(name, in, out, fn, advOpts);
+```
+
+In the second case, name is a string, in and out are arrays (they map to params and produces respectively) and advOpts is optional but may contain any option in the full when definition object.
+
+The when method is chainable and returns a route object.
 
 ##`when` definition object ##
 
