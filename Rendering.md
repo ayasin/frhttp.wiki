@@ -1,6 +1,14 @@
 ## Render function ##
 
-The render function is a function on the route object.  This function can only be called once per route, subsequent calls are ignored.  The function takes one parameter, the render definition object, which specifies how to render the final output of the route.  One thing to note, although the render definition object looks similar to the when object, it's execution is different in that it's only called once when all when functions are finished.
+## Rendering to a web client ##
+
+The render function is a function on the route object.  This function can only be called once per route, subsequent calls are ignored.  The function has 2 forms.  The first takes one parameter, the render definition object, which specifies how to render the final output of the route.  The second has the following signature and translates into a render definition object:
+
+```js
+render(in, fn);
+```
+
+One thing to note, although the render definition object looks similar to the when object, it's execution is different in that it's only called once when all when functions are finished.
 
 ## `render` definition object ##
 
@@ -77,3 +85,7 @@ setStatus sets the status code.  By default this will be 200, if you want to ret
 `function()`
 
 done ends the connection.  If you use writeBody, you do not need to call this.  If you write a response using writePartial then you will need to call this method when you're finished.
+
+## Custom Rendering ##
+
+In some cases you want to completely control render.  This may be because you're writing the end result to a Socket.IO room, an email, a file, or somewhere else.  In this case you must provide your own writer object.  Your writer object may have any methods you choose but **MUST** have an error method which takes one object.
